@@ -1,0 +1,76 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400..900&family=Public+Sans:wght@300..900&family=Roboto+Mono:wght@400..700&display=swap');
+
+@layer base {
+  html {
+     font-size: 110%; /* High-Impact 110% Scale */
+  }
+  body {
+    @apply bg-brutal-bg text-black font-sans antialiased selection:bg-brutal-lime selection:text-black leading-snug;
+  }
+}
+
+@layer components {
+  /* Cloud/Float Animation Keyframes */
+  @keyframes float {
+    0% { transform: translateY(0px) translateX(0px); }
+    33% { transform: translateY(-20px) translateX(10px); }
+    66% { transform: translateY(10px) translateX(-15px); }
+    100% { transform: translateY(0px) translateX(0px); }
+  }
+
+  .animate-float {
+    animation: float 15s ease-in-out infinite;
+  }
+  
+  .animate-float-delayed {
+    animation: float 18s ease-in-out infinite;
+    animation-delay: -5s;
+  }
+
+  @keyframes spin-slow {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+
+  .animate-spin-slow {
+    animation: spin-slow 12s linear infinite;
+  }
+
+  /* Neo-Brutalist UI System - High Fidelity Shape */
+  .brutal-card {
+    @apply bg-white border-8 border-black shadow-[12px_12px_0px_0px_#000000] transition-all duration-300 transform-gpu;
+  }
+
+  .brutal-btn {
+    @apply inline-block px-10 py-6 bg-brutal-lime border-8 border-black text-black font-black uppercase tracking-widest shadow-[8px_8px_0px_0px_#000000] hover:translate-x-[4px] hover:translate-y-[4px] hover:shadow-none transition-all cursor-pointer text-center text-xl active:scale-95;
+  }
+
+  .brutal-shadow {
+    @apply shadow-[16px_16px_0px_0px_#000000];
+  }
+
+  .brutal-border {
+    @apply border-8 border-black;
+  }
+
+  .brutal-pill {
+    @apply inline-block px-6 py-2 border-4 border-black font-black uppercase text-sm tracking-widest shadow-[6px_6px_0px_0px_#000000] bg-white;
+  }
+
+  .brutal-badge {
+    @apply inline-block px-5 py-2 border-4 border-black bg-brutal-yellow font-black text-sm uppercase tracking-widest shadow-[6px_6px_0px_0px_#000000] rotate-1;
+  }
+
+  /* Input styles for Brutalist UI */
+  .brutal-input {
+    @apply w-full bg-white border-8 border-black px-6 py-5 text-black font-bold focus:outline-none focus:bg-brutal-lime/10 transition-all placeholder:text-gray-400 shadow-[8px_8px_0px_0px_#000000] focus:shadow-none focus:translate-x-[4px] focus:translate-y-[4px] text-lg;
+  }
+
+  .brutal-label {
+    @apply block text-lg font-black text-black uppercase tracking-widest mb-4;
+  }
+}
